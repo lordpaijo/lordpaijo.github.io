@@ -3,6 +3,7 @@ const USERNAME = "lordpaijo";
 const ALLOWED_REPOS = [
   "iyanls",
   "imeth.cpp",
+  "medicine",
   "matematika.rs",
   "dynarr",
   "spltui",
@@ -18,7 +19,7 @@ async function loadProjects() {
 
   try {
     const res = await fetch(
-      `https://api.github.com/users/${USERNAME}/repos?per_page=100`
+      `https://api.github.com/users/${USERNAME}/repos?per_page=100`,
     );
 
     if (!res.ok) {
@@ -31,7 +32,7 @@ async function loadProjects() {
     const repoMap = new Map(repos.map((repo) => [repo.name, repo]));
 
     const filtered = ALLOWED_REPOS.map((name) => repoMap.get(name)).filter(
-      (repo) => repo && !repo.fork && !repo.archived
+      (repo) => repo && !repo.fork && !repo.archived,
     );
 
     if (filtered.length === 0) {
